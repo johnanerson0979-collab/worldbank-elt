@@ -4,7 +4,11 @@ namespace WorldBankElt.Core.Datos;
 
 // Resultados de lectura (DTOs) que la API devuelve al frontend
 public record PaisDto(string CodigoIso3, string Nombre, string? Region, bool EsAgregado);
-public record PuntoDto(int Anio, decimal? Valor);
+public class PuntoDto
+{
+    public int Anio { get; set; }
+    public decimal? Valor { get; set; }
+}
 public record RankingDto(string CodigoPais, string Nombre, decimal Valor);
 
 // Consultas de solo lectura. Todo el SQL es explícito y parametrizado.
