@@ -6,6 +6,12 @@ namespace WorldBankElt.Core.Datos;
 // (las mismas que están en .env.example), así funciona igual en local y en Render.
 public class ConexionMySql
 {
+    // Se ejecuta una sola vez: Dapper mapea fecha_inicio -> FechaInicio
+    static ConexionMySql()
+    {
+        Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
+    }
+
     private readonly string _cadenaConexion;
 
     public ConexionMySql()
