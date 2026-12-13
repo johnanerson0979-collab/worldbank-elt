@@ -25,7 +25,7 @@ public class ConexionMySql
 
         _cadenaConexion =
             $"Server={host};Port={puerto};Database={baseDatos};User ID={usuario};Password={clave};" +
-            "AllowUserVariables=true;DefaultCommandTimeout=60";
+            "AllowUserVariables=true;DefaultCommandTimeout=60;SslMode=Preferred";
     }
 
     // Crea una conexión nueva; quien la use debe cerrarla con "await using"

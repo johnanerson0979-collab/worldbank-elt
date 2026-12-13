@@ -17,7 +17,6 @@ try
     builder.Services.AddSingleton<RepositorioCorridas>();
     builder.Services.AddSingleton<ConsultasIndicadores>();
 
-    // CORS: el frontend (Svelte) vive en otro origen. En producción se limita con FRONTEND_URL.
     var frontendUrl = Environment.GetEnvironmentVariable("FRONTEND_URL");
     builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
     {
@@ -32,10 +31,13 @@ try
     app.UseCors();
     app.MapControllers();
 
-    // Endpoint simple para que Render sepa que la API está viva
+    // Health checks: Render usa /health; /salud lo dejamos para no romper el frontend local
     app.MapGet("/salud", () => Results.Ok(new { estado = "ok" }));
+    app.MapGet("/health", () => Results.Ok(new { estado = "ok" }));
 
-    app.Run();
+    // En Render el puerto llega por PORT; en local caemos a 5080
+    var puerto = Environment.GetEnvironmentVariable("PORT") ?? "5080";
+    app.Run($"http://0.0.0.0:{puerto}");
 }
 catch (Exception ex)
 {
