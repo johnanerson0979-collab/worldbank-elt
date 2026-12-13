@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+.env
+logs/
+node_modules/
+.svelte-kit/
+build/

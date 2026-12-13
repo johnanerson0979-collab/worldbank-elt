@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WorldBankElt.Api/WorldBankElt.Api.csproj" />
+    <Project Path="src/WorldBankElt.Core/WorldBankElt.Core.csproj" />
+    <Project Path="src/WorldBankElt.Worker/WorldBankElt.Worker.csproj" />
+  </Folder>
+</Solution>
