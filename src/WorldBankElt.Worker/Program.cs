@@ -6,6 +6,9 @@ using WorldBankElt.Worker.Servicios;
 // Logging real con Serilog: consola + archivo diario en /logs
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
+    .MinimumLevel.Override("System.Net.Http", Serilog.Events.LogEventLevel.Warning)
+    .MinimumLevel.Override("Polly", Serilog.Events.LogEventLevel.Warning)
+    .MinimumLevel.Override("Microsoft.Extensions.Http", Serilog.Events.LogEventLevel.Warning)
     .WriteTo.Console()
     .WriteTo.File("logs/worker-.log", rollingInterval: RollingInterval.Day)
     .CreateLogger();
@@ -32,6 +35,8 @@ try
 
     builder.Services.AddSingleton<ConexionMySql>();
     builder.Services.AddSingleton<RepositorioCorridas>();
+    builder.Services.AddSingleton<RepositorioIndicadores>();
+    builder.Services.AddTransient<ServicioElt>();
     builder.Services.AddHostedService<Worker>();
 
     await builder.Build().RunAsync();

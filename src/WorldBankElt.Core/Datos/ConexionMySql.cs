@@ -21,7 +21,7 @@ public class ConexionMySql
         var baseDatos = Environment.GetEnvironmentVariable("MYSQL_DATABASE") ?? "worldbank_elt";
         var usuario = Environment.GetEnvironmentVariable("MYSQL_USER") ?? "elt_user";
         var clave = Environment.GetEnvironmentVariable("MYSQL_PASSWORD")
-            ?? throw new InvalidOperationException("Falta la variable de entorno MYSQL_PASSWORD");
+            ?? "";
 
         _cadenaConexion =
             $"Server={host};Port={puerto};Database={baseDatos};User ID={usuario};Password={clave};" +
