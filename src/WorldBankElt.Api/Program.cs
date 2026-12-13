@@ -1,23 +1,47 @@
-var builder = WebApplication.CreateBuilder(args);
+using Serilog;
+using WorldBankElt.Core.Datos;
 
-// Add services to the container.
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Information()
+    .MinimumLevel.Override("Microsoft.AspNetCore", Serilog.Events.LogEventLevel.Warning)
+    .WriteTo.Console()
+    .CreateLogger();
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+try
 {
-    app.MapOpenApi();
+    var builder = WebApplication.CreateBuilder(args);
+    builder.Host.UseSerilog();
+
+    builder.Services.AddControllers();
+    builder.Services.AddSingleton<ConexionMySql>();
+    builder.Services.AddSingleton<RepositorioCorridas>();
+    builder.Services.AddSingleton<ConsultasIndicadores>();
+
+    // CORS: el frontend (Svelte) vive en otro origen. En producción se limita con FRONTEND_URL.
+    var frontendUrl = Environment.GetEnvironmentVariable("FRONTEND_URL");
+    builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
+    {
+        if (string.IsNullOrWhiteSpace(frontendUrl))
+            p.AllowAnyOrigin().AllowAnyHeader().WithMethods("GET");
+        else
+            p.WithOrigins(frontendUrl).AllowAnyHeader().WithMethods("GET");
+    }));
+
+    var app = builder.Build();
+
+    app.UseCors();
+    app.MapControllers();
+
+    // Endpoint simple para que Render sepa que la API está viva
+    app.MapGet("/salud", () => Results.Ok(new { estado = "ok" }));
+
+    app.Run();
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
+catch (Exception ex)
+{
+    Log.Fatal(ex, "La API terminó de forma inesperada");
+}
+finally
+{
+    await Log.CloseAndFlushAsync();
+}
