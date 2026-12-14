@@ -3,7 +3,8 @@
 
 > Pipeline ELT en .NET que extrae indicadores del Banco Mundial con reintentos y timeout, los carga en MySQL (staging → tabla analítica), separa países reales de agregados para no duplicar métricas, audita cada corrida y expone los datos mediante una API REST con un explorador en Svelte.
 
-![.NET](https://img.shields.io/badge/.NET-10-512BD4) ![MySQL](https://img.shields.io/badge/MySQL-8.4-4479A1) ![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00) ![Docker](https://img.shields.io/badge/Docker-Render-2496ED)
+<img width="1131" height="686" alt="worldbank-elt" src="https://github.com/user-attachments/assets/e961427f-90cc-4a28-8819-667e9aa5f788" />
+
 
 ## Demo
 
