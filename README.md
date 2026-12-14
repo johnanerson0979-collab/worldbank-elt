@@ -16,7 +16,6 @@
 
 > La demo corre en el plan gratuito de Render: el servicio duerme tras 15 minutos sin tráfico y la primera petición puede tardar ~30 s en despertarlo.
 
-![Explorador del Banco Mundial](docs/img/frontend.png)
 
 ## El problema
 
